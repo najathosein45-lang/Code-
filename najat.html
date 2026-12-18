@@ -1,299 +1,206 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NexaCode - تصميم وتطوير المواقع والتطبيقات والحلول الرقمية الإبداعية.">
+  <meta name="theme-color" content="#090713">
   <title>NexaCode | حلول رقمية وإبداعية</title>
-
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #faf9ff;
-      color: #201a30;
-      line-height: 1.8;
-    }
-
     :root {
-      --purple: #8054d8;
-      --dark: #171126;
-      --light-purple: #eee7ff;
+      --bg: #090713;
+      --surface: rgba(22, 17, 39, .82);
+      --surface-2: #171126;
+      --purple: #a879ff;
+      --purple-bright: #c6a5ff;
+      --blue: #67c7ff;
+      --text: #f7f2ff;
+      --muted: #b8accd;
+      --line: rgba(190, 151, 255, .25);
+      --glow: 0 0 18px rgba(168, 121, 255, .25), 0 0 42px rgba(103, 199, 255, .10);
     }
 
-    /* القائمة */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(116, 62, 190, .20), transparent 32%),
+        radial-gradient(ellipse at 88% 38%, rgba(43, 112, 173, .13), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
     header {
-      background: white;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 15px #0000000a;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; padding: 15px 8%;
+      background: rgba(9, 7, 19, .82);
+      border-bottom: 1px solid rgba(190, 151, 255, .16);
+      backdrop-filter: blur(16px);
     }
-
     .logo {
-      color: var(--purple);
-      font-size: 27px;
-      font-weight: bold;
+      color: var(--purple-bright); font-size: 28px; font-weight: 800;
+      letter-spacing: .5px; text-shadow: 0 0 18px rgba(168, 121, 255, .55);
     }
-
-    nav {
-      display: flex;
-      gap: 25px;
-    }
-
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
     nav a {
-      color: #302943;
-      text-decoration: none;
-      font-weight: bold;
+      color: #e6ddf5; text-decoration: none; font-weight: 700;
+      transition: color .25s ease, text-shadow .25s ease;
     }
+    nav a:hover { color: white; text-shadow: 0 0 12px var(--purple); }
 
-    nav a:hover {
-      color: var(--purple);
-    }
-
-    /* الواجهة الرئيسية */
     .hero {
-      background: linear-gradient(135deg, #171126, #35205b);
-      color: white;
-      text-align: center;
-      padding: 110px 20px;
+      min-height: 590px; display: grid; place-items: center; text-align: center;
+      padding: 110px 20px 100px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(132, 76, 222, .32), transparent 48%),
+        linear-gradient(145deg, #100b20 0%, #21133b 52%, #0c1426 100%);
+      border-bottom: 1px solid var(--line);
     }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      margin-bottom: 15px;
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 280px; height: 280px;
+      border-radius: 50%; filter: blur(75px); opacity: .35; pointer-events: none;
     }
-
+    .hero::before { background: #8d4eff; top: 8%; right: -100px; }
+    .hero::after { background: #2b9bdb; bottom: -130px; left: -70px; }
+    .hero-content { max-width: 850px; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block; padding: 6px 16px; margin-bottom: 18px;
+      border: 1px solid rgba(198, 165, 255, .45); border-radius: 999px;
+      color: #d9c5ff; background: rgba(168, 121, 255, .09);
+      box-shadow: var(--glow); font-size: 14px;
+    }
+    .hero h1 { font-size: clamp(35px, 6vw, 62px); line-height: 1.25; margin-bottom: 20px; }
     .hero h1 span {
-      color: #bd9cff;
+      color: var(--purple-bright);
+      text-shadow: 0 0 24px rgba(168, 121, 255, .65);
     }
-
-    .hero p {
-      color: #ded5f2;
-      font-size: 18px;
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
-
+    .hero p { color: #d4c9e6; font-size: clamp(16px, 2.2vw, 20px); max-width: 680px; margin: 0 auto 30px; }
     .btn {
-      display: inline-block;
-      background: var(--purple);
-      color: white;
-      padding: 12px 28px;
-      border-radius: 9px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-      transition: 0.3s;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 27px; border-radius: 10px; border: 1px solid rgba(220, 199, 255, .42);
+      background: linear-gradient(110deg, #8652d9, #5c8fe0);
+      color: white; text-decoration: none; font: inherit; font-weight: 700;
+      cursor: pointer; box-shadow: 0 0 18px rgba(137, 88, 225, .35);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
     }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 0 25px rgba(137, 88, 225, .58); filter: brightness(1.1); }
 
-    .btn:hover {
-      background: #6940bd;
-      transform: translateY(-3px);
+    section { padding: 82px 8%; scroll-margin-top: 85px; }
+    .section-title { text-align: center; font-size: clamp(27px, 4vw, 36px); margin-bottom: 10px; }
+    .section-title::after {
+      content: ""; display: block; width: 68px; height: 3px; border-radius: 9px;
+      margin: 12px auto 0; background: linear-gradient(90deg, var(--blue), var(--purple));
+      box-shadow: 0 0 14px var(--purple);
     }
+    .section-description { text-align: center; color: var(--muted); margin: 16px auto 42px; max-width: 650px; }
+    .about { max-width: 850px; margin: auto; text-align: center; font-size: 18px; color: #d9d0e7; }
 
-    /* الأقسام */
-    section {
-      padding: 75px 8%;
-      scroll-margin-top: 85px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 12px;
-    }
-
-    .section-description {
-      text-align: center;
-      color: #777;
-      margin-bottom: 40px;
-    }
-
-    /* من نحن */
-    .about {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-      font-size: 18px;
-    }
-
-    /* الخدمات */
-    .services {
-      background: white;
-    }
-
+    .services { background: linear-gradient(180deg, rgba(20, 14, 34, .74), rgba(11, 9, 20, .92)); }
     .service-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 23px;
     }
-
     .service-card {
-      background: #faf9ff;
-      border: 1px solid #eee8fa;
-      border-radius: 15px;
-      padding: 25px;
-      text-align: center;
-      transition: 0.3s;
+      position: relative; isolation: isolate; overflow: hidden;
+      background: linear-gradient(145deg, rgba(30, 22, 51, .96), rgba(15, 13, 29, .96));
+      border: 1px solid rgba(177, 139, 255, .45); border-radius: 17px;
+      padding: 27px 23px; text-align: center; min-height: 250px;
+      box-shadow: 0 0 0 1px rgba(103, 199, 255, .07), 0 0 18px rgba(145, 91, 225, .16), inset 0 0 22px rgba(153, 111, 255, .045);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
     }
-
-    .service-card:hover {
+    .service-card::before {
+      content: ""; position: absolute; z-index: -1; inset: -2px;
+      background: linear-gradient(125deg, rgba(180, 129, 255, .22), transparent 38%, rgba(84, 191, 255, .18));
+      opacity: .65; pointer-events: none;
+    }
+    .service-card::after {
+      content: ""; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(151, 91, 255, .20); filter: blur(42px);
+      top: -70px; left: -55px; z-index: -1; pointer-events: none;
+    }
+    .service-card:hover, .service-card:focus-within {
       transform: translateY(-7px);
-      box-shadow: 0 10px 25px #8054d822;
+      border-color: rgba(198, 165, 255, .9);
+      box-shadow: 0 0 12px rgba(168, 121, 255, .35), 0 0 34px rgba(103, 199, 255, .17), inset 0 0 24px rgba(153, 111, 255, .10);
     }
-
-    .service-icon {
-      font-size: 36px;
-      margin-bottom: 12px;
+    .service-icon { font-size: 39px; margin-bottom: 10px; filter: drop-shadow(0 0 10px rgba(185, 143, 255, .5)); }
+    .service-card h3 { font-size: 19px; margin-bottom: 8px; }
+    .service-card p { color: var(--muted); font-size: 14px; margin-bottom: 17px; }
+    .details-toggle {
+      color: #e6d8ff; background: rgba(168, 121, 255, .12);
+      border: 1px solid rgba(190, 151, 255, .42); border-radius: 8px;
+      padding: 8px 15px; font: inherit; font-size: 14px; cursor: pointer;
+      transition: .25s ease;
     }
-
-    .service-card h3 {
-      font-size: 19px;
-      margin-bottom: 10px;
+    .details-toggle:hover { background: rgba(168, 121, 255, .25); box-shadow: 0 0 14px rgba(168, 121, 255, .25); }
+    .service-details {
+      display: none; margin-top: 17px; padding-top: 14px;
+      border-top: 1px solid rgba(190, 151, 255, .24);
+      animation: reveal .3s ease both;
     }
+    .service-card.open .service-details { display: block; }
+    .price { color: #d5bdff; font-size: 26px; font-weight: 800; text-shadow: 0 0 14px rgba(168, 121, 255, .45); }
+    .price-note { color: #a99bbd; font-size: 12px; margin-bottom: 12px; }
+    .details-cta { font-size: 13px; padding: 8px 15px; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 
-    .service-card p {
-      color: #777;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .price {
-      color: var(--purple);
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    /* معرض الأعمال */
     .portfolio {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
     }
-
     .work {
-      min-height: 170px;
-      border-radius: 15px;
-      padding: 25px;
-      display: flex;
-      align-items: end;
-      color: white;
-      font-size: 20px;
-      font-weight: bold;
-      background: linear-gradient(135deg, #8054d8, #27173f);
+      min-height: 190px; border-radius: 16px; padding: 25px; display: flex; align-items: end;
+      color: white; font-size: 20px; font-weight: bold; position: relative; overflow: hidden;
+      border: 1px solid rgba(204, 177, 255, .48);
+      box-shadow: 0 0 20px rgba(145, 91, 225, .23), inset 0 0 35px rgba(255,255,255,.07);
+      transition: transform .3s ease, box-shadow .3s ease;
+      background: radial-gradient(circle at 20% 20%, #8b5bd1, transparent 48%), linear-gradient(135deg, #34215c, #111629);
     }
+    .work:nth-child(2) { background: radial-gradient(circle at 80% 20%, #3987b8, transparent 48%), linear-gradient(135deg, #593477, #171126); }
+    .work:nth-child(3) { background: radial-gradient(circle at 25% 15%, #8151c2, transparent 48%), linear-gradient(135deg, #283c70, #171126); }
+    .work:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(145, 91, 225, .4); }
+    .portfolio-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 18px; }
 
-    .work:nth-child(2) {
-      background: linear-gradient(135deg, #bd83dc, #513078);
-    }
-
-    .work:nth-child(3) {
-      background: linear-gradient(135deg, #443477, #171126);
-    }
-
-    /* التواصل */
-    .contact {
-      background: var(--dark);
-      color: white;
-    }
-
-    .contact .section-description {
-      color: #d3c8e8;
-    }
-
+    .contact { background: linear-gradient(145deg, #171027, #0b1222); border-top: 1px solid var(--line); }
+    .contact .section-description { color: #cbbddd; }
     .contact-form {
-      max-width: 600px;
-      margin: auto;
-      display: grid;
-      gap: 15px;
+      max-width: 620px; margin: auto; display: grid; gap: 15px;
+      padding: 28px; border-radius: 18px;
+      background: rgba(12, 10, 23, .72); border: 1px solid rgba(177, 139, 255, .42);
+      box-shadow: 0 0 22px rgba(145, 91, 225, .18), 0 0 42px rgba(80, 161, 220, .08), inset 0 0 25px rgba(153, 111, 255, .04);
     }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #57476f;
-      border-radius: 9px;
-      background: #241a35;
-      color: white;
-      font: inherit;
-      outline: none;
+    .contact-form input, .contact-form textarea {
+      width: 100%; padding: 14px 15px; border: 1px solid rgba(177, 139, 255, .3);
+      border-radius: 9px; background: #171328; color: white; font: inherit; outline: none;
+      transition: border-color .25s ease, box-shadow .25s ease;
     }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: #bd9cff;
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color: var(--purple-bright); box-shadow: 0 0 0 3px rgba(168, 121, 255, .12), 0 0 16px rgba(168, 121, 255, .15);
     }
+    .contact-form textarea { min-height: 130px; resize: vertical; }
+    .email { text-align: center; margin-top: 25px; color: #d8c6ff; direction: ltr; }
+    .email a { color: #d8c6ff; }
+    footer { text-align: center; background: #070610; color: #bfb3d0; padding: 22px; border-top: 1px solid rgba(190,151,255,.14); }
 
-    .contact-form textarea {
-      min-height: 130px;
-      resize: vertical;
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 9px; padding: 12px 5%; }
+      nav { justify-content: center; gap: 10px 16px; font-size: 13px; }
+      .hero { min-height: 500px; padding: 80px 18px; }
+      section { padding: 62px 6%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .contact-form { padding: 20px; }
     }
-
-    .email {
-      text-align: center;
-      margin-top: 25px;
-      color: #d8c6ff;
-      direction: ltr;
-    }
-
-    .email a {
-      color: #d8c6ff;
-    }
-
-    footer {
-      text-align: center;
-      background: #100b1b;
-      color: #c9c1d8;
-      padding: 22px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        font-size: 14px;
-      }
-
-      .hero {
-        padding: 75px 18px;
-      }
-
-      section {
-        padding: 55px 6%;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body>
-
   <header>
     <div class="logo">NexaCode</div>
-
-    <nav>
+    <nav aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a>
       <a href="#about">من نحن</a>
       <a href="#services">خدماتنا</a>
@@ -303,186 +210,141 @@
   </header>
 
   <main>
-
     <section class="hero" id="home">
-      <h1>مرحبًا بك في <span>NexaCode</span></h1>
-      <p>
-        نحول أفكارك إلى مواقع وتطبيقات وتصاميم رقمية
-        مميزة تجمع بين الإبداع والاحتراف.
-      </p>
-      <a href="#services" class="btn">اكتشف خدماتنا</a>
+      <div class="hero-content">
+        <span class="eyebrow">إبداع رقمي • تقنية • تجربة مميزة</span>
+        <h1>مرحبًا بك في <span>NexaCode</span></h1>
+        <p>نحوّل أفكارك إلى مواقع وتطبيقات وتصاميم رقمية مميزة، تجمع بين الإبداع والاحتراف وتجربة الاستخدام السلسة.</p>
+        <a href="#services" class="btn">اكتشف خدماتنا</a>
+      </div>
     </section>
 
     <section id="about">
       <h2 class="section-title">من نحن؟</h2>
       <p class="about">
-        NexaCode علامة تقنية وإبداعية تهتم بتصميم وتطوير
-        المواقع والتطبيقات، وتصميم واجهات المستخدم،
-        وتقديم خدمات التصميم الرقمي والتدريس أونلاين.
+        NexaCode علامة تقنية وإبداعية تهتم بتصميم وتطوير المواقع والتطبيقات،
+        وتصميم واجهات المستخدم، وتقديم خدمات التصميم الرقمي والتدريس أونلاين.
         هدفنا تحويل الأفكار إلى تجارب رقمية جميلة وعملية.
       </p>
     </section>
 
     <section class="services" id="services">
       <h2 class="section-title">خدماتنا</h2>
-      <p class="section-description">
-        اختر الخدمة التي تناسب احتياجاتك.
-      </p>
-
+      <p class="section-description">اختر الخدمة التي تناسب احتياجاتك، واضغط على «عرض التفاصيل والسعر» لمعرفة المزيد.</p>
       <div class="service-grid">
-
         <article class="service-card">
-          <div class="service-icon">🌐</div>
-          <h3>تصميم المواقع</h3>
+          <div class="service-icon">🌐</div><h3>تصميم المواقع</h3>
           <p>تصميم مواقع عصرية وجذابة.</p>
-          <div class="price">$100</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$100</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تصميم المواقع">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">💻</div>
-          <h3>تطوير مواقع الويب</h3>
+          <div class="service-icon">💻</div><h3>تطوير مواقع الويب</h3>
           <p>تطوير مواقع عملية ومتجاوبة.</p>
-          <div class="price">$100</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$100</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تطوير مواقع الويب">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">🎨</div>
-          <h3>تصميم واجهات المستخدم</h3>
+          <div class="service-icon">🎨</div><h3>تصميم واجهات المستخدم</h3>
           <p>واجهات سهلة الاستخدام وجميلة.</p>
-          <div class="price">$100</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$100</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تصميم واجهات المستخدم">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">📱</div>
-          <h3>تطوير التطبيقات</h3>
+          <div class="service-icon">📱</div><h3>تطوير التطبيقات</h3>
           <p>تصميم وتطوير حلول للتطبيقات.</p>
-          <div class="price">$100</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$100</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تطوير التطبيقات">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">📚</div>
-          <h3>التدريس أونلاين</h3>
+          <div class="service-icon">📚</div><h3>التدريس أونلاين</h3>
           <p>دروس تعليمية عبر الإنترنت.</p>
-          <div class="price">$100</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$100</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="التدريس أونلاين">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">💌</div>
-          <h3>دعوات إلكترونية</h3>
+          <div class="service-icon">💌</div><h3>دعوات إلكترونية</h3>
           <p>دعوات مميزة للمناسبات الخاصة.</p>
-          <div class="price">$30</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$30</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="دعوات إلكترونية">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">📢</div>
-          <h3>تصميم الإعلانات والصور</h3>
+          <div class="service-icon">📢</div><h3>تصميم الإعلانات والصور</h3>
           <p>تصاميم إعلانية احترافية.</p>
-          <div class="price">$30</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$30</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تصميم الإعلانات والصور">اطلب هذه الخدمة</a></div>
         </article>
-
         <article class="service-card">
-          <div class="service-icon">🖼️</div>
-          <h3>تصميم البوسترات</h3>
+          <div class="service-icon">🖼️</div><h3>تصميم البوسترات</h3>
           <p>بوسترات إبداعية وجذابة.</p>
-          <div class="price">$30</div>
+          <button class="details-toggle" type="button" aria-expanded="false">عرض التفاصيل والسعر</button>
+          <div class="service-details"><div class="price">$30</div><div class="price-note">السعر المبدئي للخدمة</div><a class="btn details-cta" href="#contact" data-service="تصميم البوسترات">اطلب هذه الخدمة</a></div>
         </article>
-
       </div>
     </section>
 
     <section id="portfolio">
       <h2 class="section-title">معرض أعمالنا</h2>
-      <p class="section-description">
-        نماذج توضيحية لأعمال يمكن عرضها هنا.
-      </p>
-
+      <p class="section-description">نماذج توضيحية لأنواع الأعمال التي يمكن عرضها في هذا القسم.</p>
       <div class="portfolio">
         <div class="work">تصميم المواقع</div>
         <div class="work">التصميم الإبداعي</div>
         <div class="work">واجهات المستخدم</div>
       </div>
+      <p class="portfolio-note">هذه نماذج توضيحية وليست مشاريع منفذة أو أعمال عملاء.</p>
     </section>
 
     <section class="contact" id="contact">
       <h2 class="section-title">لنتواصل معًا</h2>
-      <p class="section-description">
-        أخبرنا عن الخدمة التي تحتاجها وسنتعرف على طلبك.
-      </p>
-
+      <p class="section-description">أخبرنا عن الخدمة التي تحتاجها وسنتعرف على طلبك.</p>
       <form class="contact-form" id="contactForm">
-
-        <input
-          type="text"
-          id="name"
-          placeholder="اسمك"
-          required
-        >
-
-        <input
-          type="email"
-          id="clientEmail"
-          placeholder="بريدك الإلكتروني"
-          required
-        >
-
-        <input
-          type="text"
-          id="service"
-          placeholder="الخدمة المطلوبة"
-          required
-        >
-
-        <textarea
-          id="message"
-          placeholder="اكتب تفاصيل طلبك..."
-          required
-        ></textarea>
-
-        <button type="submit" class="btn">
-          إرسال الطلب
-        </button>
-
+        <input type="text" id="name" placeholder="اسمك" autocomplete="name" required>
+        <input type="email" id="clientEmail" placeholder="بريدك الإلكتروني" autocomplete="email" required>
+        <input type="text" id="service" placeholder="الخدمة المطلوبة" required>
+        <textarea id="message" placeholder="اكتب تفاصيل طلبك..." required></textarea>
+        <button type="submit" class="btn">إرسال الطلب عبر البريد</button>
       </form>
-
-      <div class="email">
-        Email:
-        <a href="mailto:najathosein45@gmail.com">
-          najathosein45@gmail.com
-        </a>
-      </div>
+      <div class="email">Email: <a href="mailto:najathosein45@gmail.com">najathosein45@gmail.com</a></div>
     </section>
-
   </main>
 
-  <footer>
-    © 2026 NexaCode - جميع الحقوق محفوظة
-  </footer>
+  <footer>© 2026 NexaCode - جميع الحقوق محفوظة</footer>
 
   <script>
-    const form = document.getElementById("contactForm");
+    // إظهار السعر عند طلب تفاصيل الخدمة فقط
+    document.querySelectorAll(".details-toggle").forEach(function(button) {
+      button.addEventListener("click", function() {
+        const card = button.closest(".service-card");
+        const isOpen = card.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.textContent = isOpen ? "إخفاء التفاصيل والسعر" : "عرض التفاصيل والسعر";
+      });
+    });
 
-    form.addEventListener("submit", function(event) {
+    // وضع اسم الخدمة المختارة تلقائيًا في نموذج التواصل
+    document.querySelectorAll(".details-cta").forEach(function(link) {
+      link.addEventListener("click", function() {
+        document.getElementById("service").value = link.dataset.service;
+      });
+    });
+
+    // تجهيز رسالة البريد الإلكتروني
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
       event.preventDefault();
-
-      const name = document.getElementById("name").value;
-      const clientEmail = document.getElementById("clientEmail").value;
-      const service = document.getElementById("service").value;
-      const message = document.getElementById("message").value;
+      const name = document.getElementById("name").value.trim();
+      const clientEmail = document.getElementById("clientEmail").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const message = document.getElementById("message").value.trim();
 
       const subject = encodeURIComponent("طلب خدمة من NexaCode");
-
       const body = encodeURIComponent(
         "الاسم: " + name +
         "\nالبريد الإلكتروني: " + clientEmail +
         "\nالخدمة: " + service +
         "\nالتفاصيل: " + message
       );
-
-      window.location.href =
-        "mailto:najathosein45@gmail.com?subject=" +
-        subject + "&body=" + body;
+      window.location.href = "mailto:najathosein45@gmail.com?subject=" + subject + "&body=" + body;
     });
   </script>
-
 </body>
 </html>
